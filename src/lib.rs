@@ -695,10 +695,8 @@ impl fmt::Display for ParseU24Err {
 impl Error for ParseU24Err {}
 
 impl From<ParseIntError> for ParseU24Err {
-    // `IntErrorKind` is only `Copy` since Rust 1.90
-    #[allow(clippy::clone_on_copy)]
     fn from(err: ParseIntError) -> Self {
-        Self(err.kind().clone())
+        Self(*err.kind())
     }
 }
 
